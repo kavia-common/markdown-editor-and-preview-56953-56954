@@ -1,7 +1,14 @@
 [flake8]
-exclude = .git,__pycache__,build,dist,venv
-select = E9,F
-max-line-length = 120
-per-file-ignores =
-    __init__.py:F401
-max-complexity = 18
+# CI runs: cd fastapi_backend && flake8 .
+# From this directory, the repo-level .venv is reachable at ../.venv
+exclude =
+    .git,
+    __pycache__,
+    */__pycache__,
+    venv,
+    .venv,
+    ../.venv,
+    node_modules,
+    build,
+    dist
+max-line-length = 100

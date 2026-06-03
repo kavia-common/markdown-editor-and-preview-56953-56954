@@ -58,8 +58,19 @@ class InMemoryNotesStore:
 
             now = _utcnow()
             defaults = {
-                "welcome": "# Welcome\n\nType markdown on the left to see a live preview on the right.",
-                "syntax": "# Markdown syntax\n\n- **Bold**\n- _Italic_\n- `Code`\n\n```js\nconsole.log('Hello');\n```",
+                "welcome": (
+                    "# Welcome\n\n"
+                    "Type markdown on the left to see a live preview on the right."
+                ),
+                "syntax": (
+                    "# Markdown syntax\n\n"
+                    "- **Bold**\n"
+                    "- _Italic_\n"
+                    "- `Code`\n\n"
+                    "```js\n"
+                    "console.log('Hello');\n"
+                    "```"
+                ),
             }
             for note_id, md in defaults.items():
                 self._notes[note_id] = _StoredNote(id=note_id, markdown=md, updated_at=now)

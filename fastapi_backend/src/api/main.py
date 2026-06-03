@@ -117,9 +117,23 @@ def docs_usage() -> Dict[str, Any]:
     """
     return {
         "endpoints": {
-            "POST /parse_markdown": {"body": {"markdown": "# Title"}, "returns": {"html": "<div>...</div>"}},
-            "GET /notes": {"returns": {"notes": [{"id": "welcome", "title": "Welcome", "updated_at": "..." }]}},
-            "GET /notes/{id}": {"returns": {"id": "welcome", "title": "Welcome", "markdown": "...", "updated_at": "..."}},
+            "POST /parse_markdown": {
+                "body": {"markdown": "# Title"},
+                "returns": {"html": "<div>...</div>"},
+            },
+            "GET /notes": {
+                "returns": {
+                    "notes": [{"id": "welcome", "title": "Welcome", "updated_at": "..."}]
+                }
+            },
+            "GET /notes/{id}": {
+                "returns": {
+                    "id": "welcome",
+                    "title": "Welcome",
+                    "markdown": "...",
+                    "updated_at": "...",
+                }
+            },
         },
         "cors": {"allow_origins": allow_origins},
     }
